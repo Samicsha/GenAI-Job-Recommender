@@ -1,7 +1,7 @@
 import streamlit as st
 from src.helper import extract_text_from_pdf, ask_openai
 from src.job_api import fetch_linkedin_jobs, fetch_naukri_jobs
-
+from src.ranker import rank_jobs_by_similarity
 st.set_page_config(page_title="Job Recommender", layout="wide")
 st.title("📄AI Job Recommender")
 st.markdown("Upload your resume and get job recommendations based on your skills and experience from LinkedIn and Naukri.")
@@ -53,6 +53,12 @@ if uploaded_file:
         with st.spinner("Fetching jobs from LinkedIn and Naukri..."):
             linkedin_jobs = fetch_linkedin_jobs(search_keywords_clean, rows=60)
             naukri_jobs = fetch_naukri_jobs(search_keywords_clean, rows=60)
+
+            linkedin_jobs = rank_jobs_by_similarity(resume_text, linkedin_jobs)
+            naukri_jobs = rank_jobs_by_similarity(resume_text, naukri_jobs)
+        
+        
+        
 
 
         st.markdown("---")
