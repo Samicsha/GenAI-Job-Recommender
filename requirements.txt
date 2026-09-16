@@ -3,3 +3,5 @@ openai
 pymupdf 
 python-dotenv
 apify-client
+sentence-transformers
+faiss-cpu
